@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Ian_Kellenberger_MAUI_Contacts.ContactDetailsPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:models="clr-namespace:Ian_Kellenberger_MAUI_Contacts.Models"
+    x:DataType="models:Contact"
+    Title="Contact Details">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+
+            <Image Source="{Binding Photo}"
+                   HeightRequest="200"
+                   Aspect="AspectFill" />
+
+            <Label Text="{Binding Name}"
+                   FontSize="24"
+                   FontAttributes="Bold" />
+
+            <Label Text="Email:" FontAttributes="Bold" />
+            <Label Text="{Binding Email}" />
+
+            <Label Text="Phone:" FontAttributes="Bold" />
+            <Label Text="{Binding Phone}" />
+
+            <Label Text="Description:" FontAttributes="Bold" />
+            <Label Text="{Binding Description}" />
+
+            <Button Text="Back"
+                    Clicked="BackButton_Clicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

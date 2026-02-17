@@ -1,0 +1,40 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Ian_Kellenberger_MAUI_Contacts.MainPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:models="clr-namespace:Ian_Kellenberger_MAUI_Contacts.Models">
+
+    <CollectionView
+        x:Name="ContactsCollectionView"
+        ItemsSource="{Binding ContactGroups}"
+        IsGrouped="True"
+        SelectionMode="Single"
+        SelectionChanged="ContactsCollectionView_SelectionChanged">
+
+        <CollectionView.GroupHeaderTemplate>
+            <DataTemplate>
+                <StackLayout BackgroundColor="#eeeeee" Padding="10,5">
+                    <Label Text="{Binding Key}"
+                           FontAttributes="Bold"
+                           FontSize="18" />
+                </StackLayout>
+            </DataTemplate>
+        </CollectionView.GroupHeaderTemplate>
+
+        <CollectionView.ItemTemplate>
+            <DataTemplate x:DataType="models:Contact">
+                <StackLayout Orientation="Horizontal" Padding="10" Spacing="10">
+                    <Image Source="{Binding Photo}"
+                           WidthRequest="50"
+                           HeightRequest="50"
+                           Aspect="AspectFill" />
+                    <Label Text="{Binding Name}"
+                           VerticalOptions="Center"
+                           FontSize="16" />
+                </StackLayout>
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+
+    </CollectionView>
+</ContentPage>
